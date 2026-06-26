@@ -1,0 +1,558 @@
+/*
+ * Design System — Aqui Tem Talento
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Princípios SOLID aplicados a CSS:
+ *
+ *  S — Single Responsibility : cada token/classe tem exatamente uma função
+ *  O — Open/Closed           : variantes estendem a base sem modificá-la
+ *  L — Liskov Substitution   : qualquer variante pode substituir a base no DOM
+ *  I — Interface Segregation : classes pequenas e focadas; sem monólitos
+ *  D — Dependency Inversion  : componentes dependem de tokens, nunca de valores hard-coded
+ *
+ * Estrutura em camadas:
+ *   1. Tokens        → variáveis CSS (a "verdade" do design)
+ *   2. Layout        → container, section (estrutura)
+ *   3. Typography    → escalas de texto
+ *   4. Buttons       → base + variantes + modificadores
+ *   5. Cards         → base + variantes
+ *   6. Badges        → etiquetas de status
+ *   7. Forms         → input, label, mensagem de erro
+ *   8. Navigation    → nav-link
+ *   9. Feedback      → progress bar
+ *  10. Utilities     → helpers isolados
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CAMADA 1 — DESIGN TOKENS
+   D: componentes consomem tokens; nunca valores hexadecimais diretos
+   S: cada variável representa UMA decisão de design
+   O: modo escuro sobrescreve só os tokens, sem tocar nos componentes
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ── Cores de marca ── */
+    --att-primary:        #2563EB;
+    --att-primary-hover:  #1D4ED8;
+    --att-primary-light:  #EFF6FF;
+    --att-secondary:      #10B981;
+    --att-accent:         #F59E0B;
+
+    /* ── Backgrounds ── */
+    --att-bg:         #FFFFFF;
+    --att-bg-alt:     #F0F9FF;
+    --att-bg-subtle:  #F9FAFB;
+    --att-surface:    #FFFFFF;
+    --att-surface-up: #FFFFFF;
+
+    /* ── Bordas ── */
+    --att-border:        #E5E7EB;
+    --att-border-subtle: #F3F4F6;
+
+    /* ── Texto ── */
+    --att-text:       #111827;
+    --att-text-muted: #6B7280;
+    --att-text-faint: #9CA3AF;
+
+    /* ── Tipografia ── */
+    --att-font-display: var(--font-poppins), 'Poppins', sans-serif;
+    --att-font-body:    var(--font-inter),   'Inter',   sans-serif;
+
+    /* ── Espaçamento ── */
+    --att-space-xs:  0.5rem;
+    --att-space-sm:  0.75rem;
+    --att-space-md:  1rem;
+    --att-space-lg:  1.5rem;
+    --att-space-xl:  2rem;
+    --att-space-2xl: 3rem;
+    --att-space-3xl: 4rem;
+
+    /* ── Bordas arredondadas ── */
+    --att-radius-sm: 0.5rem;
+    --att-radius-md: 0.75rem;
+    --att-radius-lg: 1rem;
+    --att-radius-xl: 1.5rem;
+
+    /* ── Sombras ── */
+    --att-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --att-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.10), 0 2px 4px -2px rgb(0 0 0 / 0.10);
+    --att-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.10), 0 4px 6px -4px rgb(0 0 0 / 0.10);
+
+    /* ── Transição global ── */
+    --att-transition: 150ms ease;
+
+    /* ── Área mínima de toque (WCAG 2.5.5) ── */
+    --att-touch: 44px;
+  }
+
+  /* ── Modo escuro: só os tokens mudam; os componentes são intocados (O) ── */
+  .dark {
+    --att-primary-light:  rgba(37, 99, 235, 0.20);
+
+    --att-bg:         #0F172A;
+    --att-bg-alt:     #162032;
+    --att-bg-subtle:  #1E293B;
+    --att-surface:    #1E293B;
+    --att-surface-up: #263348;
+
+    --att-border:        #374151;
+    --att-border-subtle: #1F2937;
+
+    --att-text:       #F1F5F9;
+    --att-text-muted: #94A3B8;
+    --att-text-faint: #64748B;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CAMADA 2 — LAYOUT
+   S: apenas estrutura; sem cor, sem tipografia
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+
+  /* Container responsivo */
+  .att-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px)  { .att-container { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .att-container { padding-inline: 2rem;   } }
+
+  /* Section — bloco de conteúdo de página inteira */
+  .att-section {
+    padding-block: 4rem;
+    background-color: var(--att-bg);
+  }
+  @media (min-width: 1024px) { .att-section { padding-block: 6rem; } }
+
+  /* Variantes de fundo (O: estendem .att-section) */
+  .att-section--alt    { background-color: var(--att-bg-alt);    }
+  .att-section--subtle { background-color: var(--att-bg-subtle); }
+  .att-section--brand  { background-color: var(--att-primary);   }
+
+  /* Cabeçalho de seção centralizado */
+  .att-section-header       { text-align: center; margin-bottom: var(--att-space-2xl); }
+  .att-section-header__sub  { margin-top: 0.75rem; color: var(--att-text-muted); }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 3 — TIPOGRAFIA
+     I: uma classe por nível; não há classe que faça tudo
+     D: usa tokens de fonte e cor
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .att-heading-hero {
+    font-family: var(--att-font-display);
+    font-weight: 700;
+    font-size: clamp(1.875rem, 5vw, 3.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--att-text);
+  }
+
+  .att-heading-section {
+    font-family: var(--att-font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.25;
+    color: var(--att-text);
+  }
+
+  .att-heading-card {
+    font-family: var(--att-font-display);
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--att-text);
+  }
+
+  .att-text-lead {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--att-text-muted);
+  }
+
+  .att-text-body {
+    font-size: 1rem;
+    line-height: 1.625;
+    color: var(--att-text-muted);
+  }
+
+  .att-text-sm {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--att-text-muted);
+  }
+
+  .att-text-xs {
+    font-size: 0.75rem;
+    color: var(--att-text-faint);
+  }
+
+  /* Rótulo de passo/categoria */
+  .att-label-step {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--att-primary);
+  }
+
+  /* Texto sobre fundo colorido */
+  .att-text-on-brand       { color: #FFFFFF; }
+  .att-text-on-brand-muted { color: rgba(255 255 255 / 0.75); }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 4 — BOTÕES
+     O: variantes estendem .att-btn sem tocá-lo
+     L: .att-btn--primary pode substituir .att-btn em qualquer lugar
+     I: modificadores de tamanho e largura são separados
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Base — layout e comportamento apenas */
+  .att-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--att-touch);
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--att-radius-xl);
+    font-family: var(--att-font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color var(--att-transition),
+                border-color     var(--att-transition),
+                color            var(--att-transition),
+                box-shadow       var(--att-transition);
+    white-space: nowrap;
+  }
+
+  /* Variante primária */
+  .att-btn--primary {
+    background-color: var(--att-primary);
+    color: #FFFFFF;
+    box-shadow: var(--att-shadow-md);
+  }
+  .att-btn--primary:hover { background-color: var(--att-primary-hover); }
+
+  /* Variante outline */
+  .att-btn--outline {
+    background-color: transparent;
+    border-color: var(--att-primary);
+    color: var(--att-primary);
+  }
+  .att-btn--outline:hover { background-color: var(--att-primary-light); }
+
+  /* Variante fantasma (bordas neutras) */
+  .att-btn--ghost {
+    background-color: transparent;
+    border-color: var(--att-border);
+    color: var(--att-text-muted);
+  }
+  .att-btn--ghost:hover {
+    border-color: var(--att-text);
+    color: var(--att-text);
+  }
+
+  /* Variante branca — para uso sobre fundo colorido */
+  .att-btn--white {
+    background-color: #FFFFFF;
+    color: var(--att-primary);
+  }
+  .att-btn--white:hover { background-color: #EFF6FF; }
+
+  /* Modificadores de tamanho (I: isolados, aplicados junto com variante) */
+  .att-btn--sm {
+    min-height: 36px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: var(--att-radius-lg);
+  }
+
+  .att-btn--lg {
+    min-height: 52px;
+    padding: 1rem 2.5rem;
+    font-size: 1.125rem;
+  }
+
+  /* Modificador de largura */
+  .att-btn--full { width: 100%; }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 5 — CARDS
+     O: .att-card--* estendem sem modificar a base
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .att-card {
+    background-color: var(--att-surface);
+    border-radius: var(--att-radius-xl);
+    box-shadow: var(--att-shadow-md);
+    overflow: hidden;
+    transition: box-shadow var(--att-transition);
+  }
+  .att-card:hover { box-shadow: var(--att-shadow-lg); }
+
+  /* Variante com borda */
+  .att-card--bordered {
+    border: 1px solid var(--att-border-subtle);
+    box-shadow: var(--att-shadow-sm);
+  }
+
+  /* Variante com faixa colorida no topo (usa CSS custom property local) */
+  .att-card--stripe::before {
+    content: '';
+    display: block;
+    height: 6px;
+    background-color: var(--att-stripe-color, var(--att-primary));
+  }
+
+  /* Corpo do card */
+  .att-card__body { padding: 1.5rem; }
+
+  /* Divisor interno */
+  .att-card__divider {
+    border: none;
+    border-top: 1px solid var(--att-border-subtle);
+    margin: 0;
+  }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 6 — BADGES
+     S: apenas display de etiqueta; sem comportamento
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .att-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--att-radius-md);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .att-badge--primary {
+    background-color: var(--att-primary-light);
+    color: var(--att-primary);
+  }
+
+  .att-badge--success {
+    background-color: #D1FAE5;
+    color: #065F46;
+  }
+  .dark .att-badge--success {
+    background-color: rgba(16, 185, 129, 0.20);
+    color: #34D399;
+  }
+
+  .att-badge--warning {
+    background-color: #FEF3C7;
+    color: #92400E;
+  }
+  .dark .att-badge--warning {
+    background-color: rgba(245, 158, 11, 0.20);
+    color: #FCD34D;
+  }
+
+  /* Pill de cidade (prova social) */
+  .att-city-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background-color: var(--att-surface);
+    border: 1px solid var(--att-border);
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--att-text-muted);
+    box-shadow: var(--att-shadow-sm);
+  }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 7 — FORMULÁRIOS
+     I: input, label e erro são classes independentes
+     D: usa tokens de cor e shape
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .att-input {
+    width: 100%;
+    min-height: var(--att-touch);
+    padding: 0.75rem 1rem;
+    border-radius: var(--att-radius-lg);
+    border: 1px solid var(--att-border);
+    background-color: var(--att-surface);
+    color: var(--att-text);
+    font-family: var(--att-font-body);
+    font-size: 1rem; /* mínimo 16px: previne zoom automático no iOS */
+    line-height: 1.5;
+    transition: border-color var(--att-transition), box-shadow var(--att-transition);
+    outline: none;
+    appearance: none;
+  }
+
+  .att-input::placeholder { color: var(--att-text-faint); }
+
+  .att-input:focus {
+    border-color: var(--att-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  /* Variante de erro */
+  .att-input--error { border-color: #EF4444; }
+  .att-input--error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+  }
+
+  /* Label */
+  .att-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--att-text);
+    margin-bottom: 0.375rem;
+  }
+
+  /* Mensagem de erro */
+  .att-error-msg {
+    font-size: 0.75rem;
+    color: #EF4444;
+    margin-top: 0.25rem;
+  }
+
+  /* Grupo de campo */
+  .att-field { display: flex; flex-direction: column; gap: 0.25rem; }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 8 — NAVEGAÇÃO
+     S: exclusivamente comportamento de link de nav
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .att-nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--att-touch);
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--att-text-muted);
+    text-decoration: none;
+    border-radius: var(--att-radius-lg);
+    transition: color var(--att-transition), background-color var(--att-transition);
+  }
+  .att-nav-link:hover {
+    color: var(--att-text);
+    background-color: var(--att-bg-subtle);
+  }
+
+  /* Botão ícone (hambúrguer, tema) */
+  .att-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--att-touch);
+    min-width: var(--att-touch);
+    border-radius: var(--att-radius-lg);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color var(--att-transition);
+  }
+  .att-icon-btn:hover { background-color: var(--att-bg-subtle); }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 9 — FEEDBACK VISUAL
+     S: apenas representação de progresso
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .att-progress {
+    height: 0.5rem;
+    background-color: var(--att-border-subtle);
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .dark .att-progress { background-color: var(--att-border); }
+
+  .att-progress__bar {
+    height: 100%;
+    border-radius: 9999px;
+    background-color: var(--att-primary);
+    transition: width 0.3s ease;
+  }
+
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CAMADA 10 — UTILITIES ISOLADAS
+     I: helpers atômicos; não dependem de nenhum componente
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Divisor horizontal */
+  .att-divider {
+    border: none;
+    border-top: 1px solid var(--att-border-subtle);
+  }
+
+  /* Avatar com iniciais */
+  .att-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 9999px;
+    background-color: var(--att-primary-light);
+    color: var(--att-primary);
+    font-family: var(--att-font-display);
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  /* Gradiente de destaque no topo de card */
+  .att-gradient-bar {
+    height: 6px;
+    background: linear-gradient(to right, var(--att-primary), var(--att-secondary));
+  }
+
+  /* Aspas decorativas para depoimentos */
+  .att-quote-mark {
+    position: absolute;
+    top: 1rem;
+    left: 1.25rem;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--att-primary-light);
+    font-family: Georgia, serif;
+    user-select: none;
+    pointer-events: none;
+  }
+  .dark .att-quote-mark { color: rgba(37, 99, 235, 0.25); }
+
+}
+/* ─────────────────────────────────────────────────────────────────────────────
+   Fim do Design System
+   ─────────────────────────────────────────────────────────────────────────────
+   Uso nas páginas:
+     Estrutura  → att-container, att-section, att-section--alt
+     Títulos    → att-heading-hero, att-heading-section, att-heading-card
+     Botões     → att-btn att-btn--primary, att-btn att-btn--outline att-btn--full
+     Cards      → att-card, att-card--stripe, att-card--bordered
+     Formulário → att-field, att-label, att-input, att-error-msg
+     Badges     → att-badge att-badge--primary, att-badge att-badge--success
+     Feedback   → att-progress + att-progress__bar
+   ───────────────────────────────────────────────────────────────────────────── */

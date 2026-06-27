@@ -2,12 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 
 const STEPS = [
   { num: "01", label: "PREENCHE", title: "Formulário simples", desc: "Seus dados de um jeito que qualquer pessoa entende. Sem jargão de RH, sem campo desnecessário." },
   { num: "02", label: "GERA",     title: "A plataforma monta tudo", desc: "Formatação, layout, tipografia. A gente cuida disso — você só revisa." },
   { num: "03", label: "REVISA",   title: "Visualize antes de salvar", desc: "Veja como o currículo vai aparecer para o recrutador antes de baixar." },
-  { num: "04", label: "BAIXA",    title: "PDF pronto para enviar", desc: "Sem marca d'água. Sem custo. Parece feito por designer." },
+  { num: "04", label: "BAIXA",    title: "PDF pronto para enviar", desc: "Sem marca d'água. Sem custo. Pronto para qualquer vaga." },
 ];
 
 const AUDIENCES = [
@@ -45,7 +46,7 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
     <div className="min-h-screen" style={{ fontFamily: "var(--font-plus-jakarta), sans-serif" }}>
 
       {/* ── NAVBAR ── */}
-      <header className="sticky top-0 z-50" style={{ backgroundColor: "#1B2E22", borderBottom: "1px solid #243B2C" }}>
+      <header className="sticky top-0 z-50 bg-white dark:bg-[#1B2E22] border-b border-[rgba(27,46,34,0.1)] dark:border-[#243B2C]">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
 
@@ -53,77 +54,70 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
             <Link href="/" className="flex items-center gap-2 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/logo_aquitemtalento.jpg" alt="" className="h-8 w-8 rounded-lg object-cover" />
-              <span className="text-base font-bold" style={{ color: "#F5F0E4" }}>Aqui Tem</span>
-              <span className="text-base font-bold" style={{ color: "#5AE082" }}>Talento</span>
+              <span className="text-base font-bold text-[#2A2A2A] dark:text-[#F5F0E4]">Aqui Tem</span>
+              <span className="text-base font-bold text-[#1A6B3A] dark:text-[#5AE082]">Talento</span>
             </Link>
 
             {/* Desktop nav */}
             <div className="hidden md:flex items-center gap-6">
-              <a href="#como-funciona" className="text-sm font-medium transition-colors" style={{ color: "#9DC9AC" }}
-                onMouseOver={e => (e.currentTarget.style.color = "#F5F0E4")}
-                onMouseOut={e => (e.currentTarget.style.color = "#9DC9AC")}>
+              <a href="#como-funciona" className="text-sm font-medium text-[#5A6B60] dark:text-[#9DC9AC] hover:text-[#2A2A2A] dark:hover:text-[#F5F0E4] transition-colors">
                 Como funciona
               </a>
-              <a href="#para-quem" className="text-sm font-medium transition-colors" style={{ color: "#9DC9AC" }}
-                onMouseOver={e => (e.currentTarget.style.color = "#F5F0E4")}
-                onMouseOut={e => (e.currentTarget.style.color = "#9DC9AC")}>
+              <a href="#para-quem" className="text-sm font-medium text-[#5A6B60] dark:text-[#9DC9AC] hover:text-[#2A2A2A] dark:hover:text-[#F5F0E4] transition-colors">
                 Para quem é
               </a>
             </div>
 
             {/* Desktop actions */}
             <div className="hidden md:flex items-center gap-3">
+              <ThemeToggle />
               <Link href={panelHref}
-                className="h-10 px-5 inline-flex items-center rounded-xl text-sm font-semibold transition-colors border"
-                style={{ borderColor: "#9DC9AC", color: "#9DC9AC" }}
-                onMouseOver={e => { e.currentTarget.style.backgroundColor = "rgba(157,201,172,0.1)"; }}
-                onMouseOut={e => { e.currentTarget.style.backgroundColor = ""; }}>
+                className="h-10 px-5 inline-flex items-center rounded-xl text-sm font-semibold transition-colors border border-[rgba(27,46,34,0.25)] dark:border-[#9DC9AC] text-[#2A2A2A] dark:text-[#9DC9AC] hover:bg-[rgba(27,46,34,0.06)] dark:hover:bg-[rgba(157,201,172,0.1)]">
                 {panelLabel}
               </Link>
               <Link href={ctaHref}
-                className="h-10 px-5 inline-flex items-center rounded-xl text-sm font-bold transition-opacity hover:opacity-90"
-                style={{ backgroundColor: "#5AE082", color: "#1B2E22" }}>
+                className="h-10 px-5 inline-flex items-center rounded-xl text-sm font-bold transition-opacity hover:opacity-90 bg-[#5AE082] text-[#1B2E22]">
                 {ctaLabel}
               </Link>
             </div>
 
-            {/* Mobile hamburger */}
-            <button
-              ref={hamburgerRef}
-              onClick={() => setMenuOpen(v => !v)}
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-              className="md:hidden h-11 w-11 flex items-center justify-center rounded-xl"
-              style={{ color: "#9DC9AC" }}>
-              {menuOpen ? (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
-            </button>
+            {/* Mobile actions */}
+            <div className="md:hidden flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                ref={hamburgerRef}
+                onClick={() => setMenuOpen(v => !v)}
+                aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+                className="h-11 w-11 flex items-center justify-center rounded-xl text-[#5A6B60] dark:text-[#9DC9AC]">
+                {menuOpen ? (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                ) : (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
 
           {/* Mobile menu */}
           {menuOpen && (
-            <div ref={menuRef} className="md:hidden py-4 flex flex-col gap-2" style={{ borderTop: "1px solid #243B2C" }}>
+            <div ref={menuRef} className="md:hidden py-4 flex flex-col gap-2 border-t border-[rgba(27,46,34,0.1)] dark:border-[#243B2C]">
               {[{ label: "Como funciona", href: "#como-funciona" }, { label: "Para quem é", href: "#para-quem" }].map(l => (
                 <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
-                  className="px-3 py-2.5 rounded-lg text-sm font-medium" style={{ color: "#9DC9AC" }}>
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#5A6B60] dark:text-[#9DC9AC] hover:text-[#2A2A2A] dark:hover:text-[#F5F0E4]">
                   {l.label}
                 </a>
               ))}
-              <div className="flex flex-col gap-2 pt-3" style={{ borderTop: "1px solid #243B2C" }}>
+              <div className="flex flex-col gap-2 pt-3 border-t border-[rgba(27,46,34,0.1)] dark:border-[#243B2C]">
                 <Link href={panelHref} onClick={() => setMenuOpen(false)}
-                  className="h-11 flex items-center justify-center rounded-xl text-sm font-semibold border"
-                  style={{ borderColor: "#9DC9AC", color: "#9DC9AC" }}>
+                  className="h-11 flex items-center justify-center rounded-xl text-sm font-semibold border border-[rgba(27,46,34,0.25)] dark:border-[#9DC9AC] text-[#2A2A2A] dark:text-[#9DC9AC]">
                   {panelLabel}
                 </Link>
                 <Link href={ctaHref} onClick={() => setMenuOpen(false)}
-                  className="h-11 flex items-center justify-center rounded-xl text-sm font-bold"
-                  style={{ backgroundColor: "#5AE082", color: "#1B2E22" }}>
+                  className="h-11 flex items-center justify-center rounded-xl text-sm font-bold bg-[#5AE082] text-[#1B2E22]">
                   {ctaLabel}
                 </Link>
               </div>
@@ -132,7 +126,7 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
         </nav>
       </header>
 
-      {/* ── HERO ── */}
+      {/* ── HERO — always dark Mata (brand identity) ── */}
       <section style={{ backgroundColor: "#1B2E22", paddingTop: "80px", paddingBottom: "96px" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:gap-16">
@@ -156,13 +150,13 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
 
               {/* Sub */}
               <p className="text-base sm:text-lg leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0" style={{ color: "#9DC9AC" }}>
-                Preencha seus dados, escolha o modelo e baixe um PDF profissional — do jeito que as empresas querem ver.
+                Preencha seus dados e baixe um PDF profissional — do jeito que as empresas querem ver.
                 Completamente grátis, sem cadastro complicado, sem limite de downloads.
               </p>
 
               {/* Feature list */}
               <ul className="flex flex-col sm:flex-row sm:flex-wrap gap-3 mb-10 justify-center lg:justify-start">
-                {["Sem custo. Sem surpresa.", "Sem marca d'água.", "Parece feito por designer."].map(feat => (
+                {["Sem custo. Sem surpresa.", "Sem marca d'água.", "PDF em menos de 10 minutos."].map(feat => (
                   <li key={feat} className="flex items-center gap-2 text-sm font-medium" style={{ color: "#F5F0E4" }}>
                     <span className="w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-xs font-bold"
                       style={{ backgroundColor: "rgba(90,224,130,0.15)", color: "#5AE082" }}>✓</span>
@@ -290,14 +284,14 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
       </section>
 
       {/* ── COMO FUNCIONA ── */}
-      <section id="como-funciona" style={{ backgroundColor: "#F5F0E4", paddingTop: "80px", paddingBottom: "96px" }}>
+      <section id="como-funciona" className="bg-[#F5F0E4] dark:bg-[#243B2C]" style={{ paddingTop: "80px", paddingBottom: "96px" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center mb-16">
-            <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#1A6B3A", letterSpacing: "0.1em" }}>
+            <div className="text-xs font-bold uppercase tracking-widest mb-3 text-[#1A6B3A] dark:text-[#5AE082]" style={{ letterSpacing: "0.1em" }}>
               Como funciona
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold" style={{ color: "#2A2A2A" }}>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#2A2A2A] dark:text-[#F5F0E4]">
               Do zero ao PDF em{" "}
               <span className="italic" style={{ fontFamily: "var(--font-dm-serif), 'DM Serif Display', serif", fontWeight: 400 }}>
                 menos de 10 minutos.
@@ -307,24 +301,22 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {STEPS.map(s => (
-              <div key={s.num} className="bg-white rounded-2xl p-6 shadow-sm" style={{ border: "1px solid rgba(26,107,58,0.1)" }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold mb-4"
-                  style={{ backgroundColor: "rgba(90,224,130,0.15)", color: "#1A6B3A" }}>
+              <div key={s.num} className="bg-white dark:bg-[#2D4A35] rounded-2xl p-6 shadow-sm border border-[rgba(26,107,58,0.1)] dark:border-[rgba(157,201,172,0.1)]">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm font-bold mb-4 bg-[rgba(90,224,130,0.15)] text-[#1A6B3A] dark:text-[#5AE082]">
                   {s.num}
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: "#1A6B3A", letterSpacing: "0.1em" }}>
+                <div className="text-[10px] font-bold uppercase tracking-widest mb-2 text-[#1A6B3A] dark:text-[#5AE082]" style={{ letterSpacing: "0.1em" }}>
                   {s.label}
                 </div>
-                <h3 className="text-base font-bold mb-2" style={{ color: "#2A2A2A" }}>{s.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#5A6B60" }}>{s.desc}</p>
+                <h3 className="text-base font-bold mb-2 text-[#2A2A2A] dark:text-[#F5F0E4]">{s.title}</h3>
+                <p className="text-sm leading-relaxed text-[#5A6B60] dark:text-[#9DC9AC]">{s.desc}</p>
               </div>
             ))}
           </div>
 
           <div className="mt-12 text-center">
             <Link href={ctaHref}
-              className="h-14 px-10 inline-flex items-center justify-center rounded-2xl text-base font-bold transition-opacity hover:opacity-90 shadow-md"
-              style={{ backgroundColor: "#1B2E22", color: "#5AE082" }}>
+              className="h-14 px-10 inline-flex items-center justify-center rounded-2xl text-base font-bold transition-opacity hover:opacity-90 shadow-md bg-[#1B2E22] text-[#5AE082] dark:bg-[#5AE082] dark:text-[#1B2E22]">
               Começar agora →
             </Link>
           </div>
@@ -332,16 +324,16 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
       </section>
 
       {/* ── PARA QUEM É ── */}
-      <section id="para-quem" style={{ backgroundColor: "#1B2E22", paddingTop: "80px", paddingBottom: "96px" }}>
+      <section id="para-quem" className="bg-[#EDE8D9] dark:bg-[#1B2E22]" style={{ paddingTop: "80px", paddingBottom: "96px" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="text-center mb-16">
-            <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "#5AE082", letterSpacing: "0.1em" }}>
+            <div className="text-xs font-bold uppercase tracking-widest mb-3 text-[#1A6B3A] dark:text-[#5AE082]" style={{ letterSpacing: "0.1em" }}>
               Para quem é
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold" style={{ color: "#F5F0E4" }}>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#2A2A2A] dark:text-[#F5F0E4]">
               Você tem experiência.{" "}
-              <span className="italic" style={{ fontFamily: "var(--font-dm-serif), 'DM Serif Display', serif", fontWeight: 400, color: "#9DC9AC" }}>
+              <span className="italic text-[#5A6B60] dark:text-[#9DC9AC]" style={{ fontFamily: "var(--font-dm-serif), 'DM Serif Display', serif", fontWeight: 400 }}>
                 A gente ajuda a mostrar isso.
               </span>
             </h2>
@@ -349,36 +341,19 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {AUDIENCES.map((a, i) => (
-              <div key={a.title} className="rounded-2xl p-6" style={{ backgroundColor: "#243B2C", border: "1px solid #2D4A35" }}>
-                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl font-bold mb-5"
-                  style={{ backgroundColor: "rgba(90,224,130,0.12)", color: "#5AE082" }}>
+              <div key={a.title} className="rounded-2xl p-6 bg-white dark:bg-[#243B2C] border border-[rgba(26,107,58,0.1)] dark:border-[#2D4A35]">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl font-bold mb-5 bg-[rgba(26,107,58,0.08)] dark:bg-[rgba(90,224,130,0.12)]">
                   {["🎓","🔄","📈"][i]}
                 </div>
-                <h3 className="text-lg font-bold mb-3" style={{ color: "#F5F0E4" }}>{a.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: "#9DC9AC" }}>{a.desc}</p>
+                <h3 className="text-lg font-bold mb-3 text-[#2A2A2A] dark:text-[#F5F0E4]">{a.title}</h3>
+                <p className="text-sm leading-relaxed text-[#5A6B60] dark:text-[#9DC9AC]">{a.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ── GRATUIDADE ── */}
-      <section style={{ backgroundColor: "#F5F0E4", paddingTop: "72px", paddingBottom: "72px" }}>
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <div className="text-xs font-bold uppercase tracking-widest mb-4" style={{ color: "#1A6B3A", letterSpacing: "0.1em" }}>
-            Por que gratuito?
-          </div>
-          <p className="text-lg sm:text-xl leading-relaxed mb-6" style={{ color: "#2A2A2A" }}>
-            Milhões de brasileiros perdem vagas porque não sabem fazer um currículo profissional.
-            Quem mora no interior, que nunca teve acesso a um designer ou a uma ferramenta paga, fica de fora.
-          </p>
-          <p className="text-base font-bold" style={{ color: "#1A6B3A" }}>
-            O Aqui Tem Talento existe para mudar isso.
-          </p>
-        </div>
-      </section>
-
-      {/* ── CTA FINAL ── */}
+      {/* ── CTA FINAL — always Verde Talento ── */}
       <section style={{ backgroundColor: "#5AE082", paddingTop: "80px", paddingBottom: "80px" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl mb-6 leading-tight"
@@ -396,7 +371,7 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
+      {/* ── FOOTER — always dark Mata ── */}
       <footer style={{ backgroundColor: "#111B16", paddingTop: "48px", paddingBottom: "40px" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
@@ -417,10 +392,7 @@ export default function LandingContent({ ctaHref, ctaLabel, panelHref, panelLabe
                 { label: "Contato", href: "/contato" },
               ].map(l => (
                 <Link key={l.href} href={l.href}
-                  className="text-sm transition-colors"
-                  style={{ color: "#9DC9AC" }}
-                  onMouseOver={e => (e.currentTarget.style.color = "#F5F0E4")}
-                  onMouseOut={e => (e.currentTarget.style.color = "#9DC9AC")}>
+                  className="text-sm transition-colors text-[#9DC9AC] hover:text-[#F5F0E4]">
                   {l.label}
                 </Link>
               ))}

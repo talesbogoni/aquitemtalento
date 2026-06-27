@@ -34,27 +34,27 @@
 @layer base {
   :root {
     /* ── Cores de marca ── */
-    --att-primary:        #2563EB;
-    --att-primary-hover:  #1D4ED8;
-    --att-primary-light:  #EFF6FF;
-    --att-secondary:      #10B981;
+    --att-primary:        #1A6B3A;   /* Verde Médio */
+    --att-primary-hover:  #155930;
+    --att-primary-light:  rgba(90,224,130,0.12);
+    --att-secondary:      #5AE082;   /* Verde Talento */
     --att-accent:         #F59E0B;
 
     /* ── Backgrounds ── */
-    --att-bg:         #FFFFFF;
-    --att-bg-alt:     #F0F9FF;
-    --att-bg-subtle:  #F9FAFB;
+    --att-bg:         #F5F0E4;   /* Areia */
+    --att-bg-alt:     #EDE8D9;
+    --att-bg-subtle:  #EBE6D8;
     --att-surface:    #FFFFFF;
     --att-surface-up: #FFFFFF;
 
     /* ── Bordas ── */
-    --att-border:        #E5E7EB;
-    --att-border-subtle: #F3F4F6;
+    --att-border:        rgba(27,46,34,0.15);
+    --att-border-subtle: rgba(27,46,34,0.08);
 
     /* ── Texto ── */
-    --att-text:       #111827;
-    --att-text-muted: #6B7280;
-    --att-text-faint: #9CA3AF;
+    --att-text:       #2A2A2A;   /* Grafite */
+    --att-text-muted: #5A6B60;
+    --att-text-faint: #8A9B90;
 
     /* ── Tipografia ── */
     --att-font-display: var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
@@ -89,20 +89,22 @@
 
   /* ── Modo escuro: só os tokens mudam; os componentes são intocados (O) ── */
   .dark {
-    --att-primary-light:  rgba(37, 99, 235, 0.20);
+    --att-primary:        #5AE082;   /* Verde Talento */
+    --att-primary-hover:  #4ACC72;
+    --att-primary-light:  rgba(90,224,130,0.15);
 
-    --att-bg:         #0F172A;
-    --att-bg-alt:     #162032;
-    --att-bg-subtle:  #1E293B;
-    --att-surface:    #1E293B;
-    --att-surface-up: #263348;
+    --att-bg:         #1B2E22;   /* Mata */
+    --att-bg-alt:     #243B2C;
+    --att-bg-subtle:  #1E3326;
+    --att-surface:    #243B2C;
+    --att-surface-up: #2D4A35;
 
-    --att-border:        #374151;
-    --att-border-subtle: #1F2937;
+    --att-border:        rgba(157,201,172,0.18);
+    --att-border-subtle: rgba(157,201,172,0.10);
 
-    --att-text:       #F1F5F9;
-    --att-text-muted: #94A3B8;
-    --att-text-faint: #64748B;
+    --att-text:       #F5F0E4;   /* Areia */
+    --att-text-muted: #9DC9AC;   /* Menta */
+    --att-text-faint: #6B8F73;
   }
 }
 
@@ -244,6 +246,7 @@
     box-shadow: var(--att-shadow-md);
   }
   .att-btn--primary:hover { background-color: var(--att-primary-hover); }
+  .dark .att-btn--primary { color: #1B2E22; }
 
   /* Variante outline */
   .att-btn--outline {
@@ -269,7 +272,7 @@
     background-color: #FFFFFF;
     color: var(--att-primary);
   }
-  .att-btn--white:hover { background-color: #EFF6FF; }
+  .att-btn--white:hover { background-color: #F5F0E4; }
 
   /* Modificadores de tamanho (I: isolados, aplicados junto com variante) */
   .att-btn--sm {
@@ -350,12 +353,12 @@
   }
 
   .att-badge--success {
-    background-color: #D1FAE5;
-    color: #065F46;
+    background-color: rgba(90,224,130,0.15);
+    color: #1A6B3A;
   }
   .dark .att-badge--success {
-    background-color: rgba(16, 185, 129, 0.20);
-    color: #34D399;
+    background-color: rgba(90,224,130,0.15);
+    color: #5AE082;
   }
 
   .att-badge--warning {
@@ -408,7 +411,10 @@
 
   .att-input:focus {
     border-color: var(--att-primary);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    box-shadow: 0 0 0 3px rgba(26,107,58,0.15);
+  }
+  .dark .att-input:focus {
+    box-shadow: 0 0 0 3px rgba(90,224,130,0.15);
   }
 
   /* Variante de erro */
@@ -541,7 +547,7 @@
     user-select: none;
     pointer-events: none;
   }
-  .dark .att-quote-mark { color: rgba(37, 99, 235, 0.25); }
+  .dark .att-quote-mark { color: rgba(90,224,130,0.20); }
 
 }
 /* ─────────────────────────────────────────────────────────────────────────────

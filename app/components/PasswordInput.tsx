@@ -28,12 +28,12 @@ export default function PasswordInput({
         autoComplete={autoComplete}
         required={required}
         placeholder={placeholder}
-        className="w-full h-11 pl-4 pr-11 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-[#0F172A] text-[#111827] dark:text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-transparent transition"
+        className="w-full h-11 pl-4 pr-11 rounded-xl border border-[rgba(27,46,34,0.2)] dark:border-[rgba(157,201,172,0.2)] bg-white dark:bg-[#1B2E22] text-[#2A2A2A] dark:text-[#F5F0E4] placeholder:text-[#8A9B90] dark:placeholder:text-[#6B8F73] focus:outline-none focus:ring-2 focus:ring-[#1A6B3A] dark:focus:ring-[#5AE082] focus:border-transparent transition"
       />
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition-colors"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8A9B90] dark:text-[#6B8F73] hover:text-[#2A2A2A] dark:hover:text-[#F5F0E4] transition-colors"
         aria-label={visible ? "Ocultar senha" : "Mostrar senha"}
       >
         {visible ? (

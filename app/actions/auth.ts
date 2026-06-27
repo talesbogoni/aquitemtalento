@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { query, queryOne, queryAsUser } from "@/app/lib/db";
 import { createSession, deleteSession, getSession } from "@/app/lib/session";
 import { SignupSchema, LoginSchema, AuthState } from "@/app/lib/definitions";
+import { notificarNovoCadastro } from "@/app/lib/email";
 
 export async function signup(state: AuthState, formData: FormData): Promise<AuthState> {
   const validated = SignupSchema.safeParse({
@@ -47,6 +48,8 @@ export async function signup(state: AuthState, formData: FormData): Promise<Auth
   } catch {
     return { message: "Erro ao criar conta. Tente novamente." };
   }
+
+  notificarNovoCadastro(name, email).catch(() => {});
 
   await createSession(perfilId, "candidato");
   redirect("/dashboard");

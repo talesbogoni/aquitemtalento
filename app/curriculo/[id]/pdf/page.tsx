@@ -1,7 +1,7 @@
 import { redirect, notFound } from "next/navigation";
 import { getSession } from "@/app/lib/session";
 import { queryOneAsUser, queryAsUser } from "@/app/lib/db";
-import PrintButton from "./PrintButton";
+import EnviarCvModal from "@/app/components/EnviarCvModal";
 
 const MONTHS = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 
@@ -150,39 +150,8 @@ export default async function CurriculoPdfPage({ params }: { params: Promise<{ i
 
   return (
     <>
-      <style>{`
-        @media print {
-          /* 22mm bottom margin = space for the fixed footer; content never flows there */
-          @page { margin: 12mm 14mm 22mm 14mm; size: A4 portrait; }
-          html, body { background: white !important; color: black !important; }
-          body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-          .no-print { display: none !important; }
-
-          /* Footer pinned inside the 22mm bottom margin on every page */
-          .pdf-footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: white;
-            padding: 5px 0 3px;
-            border-top: 1px solid #e5e7eb;
-            margin: 0 !important;
-          }
-
-          /* Section heading always stays attached to its first item */
-          .pdf-section-title { break-after: avoid; page-break-after: avoid; }
-
-          /* Each section item is kept whole — no mid-item page breaks */
-          .pdf-item { break-inside: avoid; page-break-inside: avoid; }
-
-          /* Widow / orphan control for descriptions */
-          p { orphans: 2; widows: 2; }
-        }
-      `}</style>
-
-      {/* Toolbar — hidden on print */}
-      <div className="no-print fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+      {/* Toolbar */}
+      <div className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between">
           <span className="text-sm font-medium text-gray-600 truncate">{curriculo.titulo_interno}</span>
           <div className="flex gap-2">
@@ -196,7 +165,11 @@ export default async function CurriculoPdfPage({ params }: { params: Promise<{ i
               </svg>
               Download PDF
             </a>
-            <PrintButton />
+            <EnviarCvModal
+              curriculoId={id}
+              emailDefault={curriculo.email_envio ?? ""}
+              assuntoDefault={`Candidatura: ${curriculo.cargo_objetivo || curriculo.titulo_interno} | ${pessoa.nome_completo}`}
+            />
             <a href="/dashboard" className="h-9 px-4 text-sm text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center">
               Voltar
             </a>

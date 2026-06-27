@@ -57,8 +57,8 @@
     --att-text-faint: #9CA3AF;
 
     /* ── Tipografia ── */
-    --att-font-display: var(--font-poppins), 'Poppins', sans-serif;
-    --att-font-body:    var(--font-inter),   'Inter',   sans-serif;
+    --att-font-display: var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
+    --att-font-body:    var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
 
     /* ── Espaçamento ── */
     --att-space-xs:  0.5rem;

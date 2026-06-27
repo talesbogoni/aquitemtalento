@@ -134,17 +134,17 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
 
   const S = (title: string) => (
     <div className="flex items-center gap-3 mb-3 mt-6">
-      <h2 className="text-xs font-bold uppercase tracking-widest text-[#2563EB] whitespace-nowrap">{title}</h2>
-      <div className="flex-1 h-px bg-[#2563EB]/30" />
+      <h2 className="text-xs font-bold uppercase tracking-widest text-[#1A6B3A] whitespace-nowrap">{title}</h2>
+      <div className="flex-1 h-px bg-[#1A6B3A]/30" />
     </div>
   );
 
   return (
     <div className="space-y-4">
-      {/* Seletor de currículo (quando há mais de um) */}
+      {/* Seletor de currículo */}
       {todosCurriculos.length > 1 && (
-        <div className="bg-[#1E293B] border border-[#334155] rounded-xl px-4 py-3">
-          <p className="text-xs text-gray-400 mb-2">Currículos deste candidato:</p>
+        <div className="bg-white dark:bg-[#243B2C] border border-[rgba(27,46,34,0.1)] dark:border-[rgba(157,201,172,0.1)] rounded-xl px-4 py-3">
+          <p className="text-xs text-[#5A6B60] dark:text-[#9DC9AC] mb-2">Currículos deste candidato:</p>
           <div className="flex flex-wrap gap-2">
             {todosCurriculos.map((c) => (
               <Link
@@ -152,8 +152,8 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
                 href={`/admin/curriculo/${c.curriculo_id}`}
                 className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
                   c.curriculo_id === id
-                    ? "bg-[#2563EB] text-white font-medium"
-                    : "bg-[#0F172A] text-gray-300 hover:text-white hover:bg-[#2563EB]/20 border border-[#334155]"
+                    ? "bg-[#1A6B3A] text-white font-medium"
+                    : "bg-[rgba(27,46,34,0.04)] dark:bg-[#1B2E22] text-[#5A6B60] dark:text-[#9DC9AC] hover:text-[#2A2A2A] dark:hover:text-[#F5F0E4] hover:bg-[rgba(26,107,58,0.1)] dark:hover:bg-[rgba(90,224,130,0.1)] border border-[rgba(27,46,34,0.12)] dark:border-[rgba(157,201,172,0.15)]"
                 }`}
               >
                 {c.cargo_objetivo || c.titulo_interno}
@@ -166,16 +166,16 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <Link href="/admin/curriculos" className="text-sm text-gray-400 hover:text-gray-200 transition-colors">
+          <Link href="/admin/curriculos" className="text-sm text-[#5A6B60] dark:text-[#9DC9AC] hover:text-[#2A2A2A] dark:hover:text-[#F5F0E4] transition-colors">
             ← Currículos
           </Link>
-          <h1 className="text-xl font-semibold text-white mt-0.5">{row.nome_completo}</h1>
-          <p className="text-sm text-gray-400">{cargoTitle}</p>
+          <h1 className="text-xl font-semibold text-[#2A2A2A] dark:text-[#F5F0E4] mt-0.5">{row.nome_completo}</h1>
+          <p className="text-sm text-[#5A6B60] dark:text-[#9DC9AC]">{cargoTitle}</p>
         </div>
         <a
           href={`/api/admin/curriculo/${id}/pdf`}
           target="_blank"
-          className="h-9 px-4 text-sm text-white bg-[#10B981] hover:bg-[#059669] rounded-lg flex items-center gap-1.5 transition-colors shrink-0"
+          className="h-9 px-4 text-sm text-white dark:text-[#1B2E22] bg-[#1A6B3A] dark:bg-[#5AE082] hover:bg-[#155930] dark:hover:bg-[#4ACC72] rounded-lg flex items-center gap-1.5 transition-colors shrink-0"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -188,15 +188,15 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
         <div className="px-8 py-7 text-[#111827]">
 
-          {/* Cabeçalho — cargo como título principal */}
+          {/* Cabeçalho */}
           <div className="flex items-start gap-5 mb-2">
             {row.foto_url && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={row.foto_url} alt={row.nome_completo}
-                className="w-20 h-20 rounded-full object-cover border-2 border-[#2563EB] shrink-0" />
+                className="w-20 h-20 rounded-full object-cover border-2 border-[#1A6B3A] shrink-0" />
             )}
             <div className="flex-1 min-w-0">
-              <h1 className="text-2xl font-bold text-[#2563EB] leading-tight">{cargoTitle}</h1>
+              <h1 className="text-2xl font-bold text-[#1A6B3A] leading-tight">{cargoTitle}</h1>
               <p className="text-lg font-semibold text-[#111827] mt-1">{row.nome_completo}</p>
               {dataNasc && <p className="text-xs text-gray-500 mt-1">Nascimento: {dataNasc}</p>}
               {contatos.length > 0 && (
@@ -206,7 +206,7 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
             </div>
           </div>
 
-          {/* Vaga — antes do resumo, sem cargo_objetivo (já está no cabeçalho) */}
+          {/* Vaga */}
           {(row.empresa_nome || pretensao || row.regime || row.modalidade) && (
             <>{S("Vaga")}
             <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
@@ -237,7 +237,7 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
             </div></>
           )}
 
-          {/* Resumo — depois da vaga */}
+          {/* Resumo */}
           {row.resumo_profissional && (
             <>{S("Resumo Profissional")}
             <p className="text-sm text-gray-700 leading-relaxed">{row.resumo_profissional}</p></>
@@ -255,7 +255,7 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
                       {fmtMesAno(e.inicio)} — {e.atual ? "Presente" : fmtMesAno(e.fim)}
                     </p>
                   </div>
-                  <p className="text-xs text-[#2563EB] font-medium">{e.empresa}</p>
+                  <p className="text-xs text-[#1A6B3A] font-medium">{e.empresa}</p>
                   {e.descricao && <p className="text-xs text-gray-600 mt-1 leading-relaxed">{e.descricao}</p>}
                 </div>
               ))}
@@ -275,7 +275,7 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
                       {f.atual ? "Cursando" : fmtAno(f.fim)}
                     </p>
                   </div>
-                  <p className="text-xs text-[#2563EB] font-medium">
+                  <p className="text-xs text-[#1A6B3A] font-medium">
                     {f.instituicao}{f.nivel ? ` · ${f.nivel}` : ""}
                   </p>
                 </div>
@@ -295,7 +295,7 @@ export default async function AdminCurriculoViewPage({ params }: { params: Promi
                       {fmtMesAno(v.inicio)} — {v.atual ? "Presente" : fmtMesAno(v.fim)}
                     </p>
                   </div>
-                  <p className="text-xs text-[#2563EB] font-medium">{v.organizacao}</p>
+                  <p className="text-xs text-[#1A6B3A] font-medium">{v.organizacao}</p>
                   {v.descricao && <p className="text-xs text-gray-600 mt-1 leading-relaxed">{v.descricao}</p>}
                 </div>
               ))}

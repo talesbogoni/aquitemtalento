@@ -56,7 +56,6 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
     vals
   );
 
-  // Build CSV link preserving current filters
   const csvParams = new URLSearchParams();
   if (q) csvParams.set("q", q);
   if (estado) csvParams.set("estado", estado);
@@ -69,22 +68,22 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
 
   const hasFilters = !!(q || estado || cargo || regime || modalidade || de || ate);
 
-  const inputCls = "h-9 px-3 text-sm rounded-lg border border-gray-600 bg-[#0F172A] text-gray-200 placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-[#2563EB]";
+  const inputCls = "h-9 px-3 text-sm rounded-lg border border-[rgba(27,46,34,0.2)] dark:border-[rgba(157,201,172,0.2)] bg-white dark:bg-[#1B2E22] text-[#2A2A2A] dark:text-[#F5F0E4] placeholder:text-[#8A9B90] dark:placeholder:text-[#6B8F73] focus:outline-none focus:ring-1 focus:ring-[#1A6B3A] dark:focus:ring-[#5AE082]";
   const selectCls = inputCls + " pr-8";
 
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-white">Currículos</h1>
-          <p className="mt-0.5 text-sm text-gray-400">
+          <h1 className="text-2xl font-bold text-[#2A2A2A] dark:text-[#F5F0E4]">Currículos</h1>
+          <p className="mt-0.5 text-sm text-[#5A6B60] dark:text-[#9DC9AC]">
             {curriculos.length} resultado{curriculos.length !== 1 ? "s" : ""}
             {hasFilters ? " (com filtros)" : ""}
           </p>
         </div>
         <a
           href={csvHref}
-          className="h-9 px-4 flex items-center gap-1.5 text-sm font-medium text-white bg-[#10B981] hover:bg-[#059669] rounded-lg transition-colors"
+          className="h-9 px-4 flex items-center gap-1.5 text-sm font-medium text-white dark:text-[#1B2E22] bg-[#1A6B3A] dark:bg-[#5AE082] hover:bg-[#155930] dark:hover:bg-[#4ACC72] rounded-lg transition-colors"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
@@ -93,9 +92,9 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
         </a>
       </div>
 
-      {/* Filtros — formulário GET puro, sem JS necessário */}
+      {/* Filtros */}
       <form method="GET" action="/admin/curriculos"
-        className="bg-[#1E293B] rounded-2xl border border-gray-700 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+        className="bg-white dark:bg-[#243B2C] rounded-2xl border border-[rgba(27,46,34,0.1)] dark:border-[rgba(157,201,172,0.1)] p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
         <input
           name="q" defaultValue={q}
           placeholder="Nome ou e-mail..."
@@ -120,17 +119,17 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
         </select>
         <div className="flex items-center gap-2">
           <input type="date" name="de" defaultValue={de} className={inputCls + " flex-1"} title="Cadastro a partir de" />
-          <span className="text-gray-500 text-xs">até</span>
+          <span className="text-[#8A9B90] dark:text-[#6B8F73] text-xs">até</span>
           <input type="date" name="ate" defaultValue={ate} className={inputCls + " flex-1"} title="Cadastro até" />
         </div>
         <div className="flex gap-2">
           <button type="submit"
-            className="h-9 px-4 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-medium rounded-lg transition-colors">
+            className="h-9 px-4 bg-[#1A6B3A] dark:bg-[#5AE082] hover:bg-[#155930] dark:hover:bg-[#4ACC72] text-white dark:text-[#1B2E22] text-sm font-medium rounded-lg transition-colors">
             Filtrar
           </button>
           {hasFilters && (
             <Link href="/admin/curriculos"
-              className="h-9 px-4 flex items-center border border-gray-600 text-gray-300 text-sm rounded-lg hover:bg-white/5 transition-colors">
+              className="h-9 px-4 flex items-center border border-[rgba(27,46,34,0.2)] dark:border-[rgba(157,201,172,0.2)] text-[#5A6B60] dark:text-[#9DC9AC] text-sm rounded-lg hover:bg-[rgba(27,46,34,0.04)] dark:hover:bg-[rgba(157,201,172,0.08)] transition-colors">
               Limpar
             </Link>
           )}
@@ -138,11 +137,11 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
       </form>
 
       {/* Tabela */}
-      <div className="bg-[#1E293B] rounded-2xl border border-gray-700 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-[#243B2C] rounded-2xl border border-[rgba(27,46,34,0.1)] dark:border-[rgba(157,201,172,0.1)] shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-[#0F172A] text-xs font-semibold text-gray-400 uppercase tracking-wider">
+              <tr className="bg-[rgba(27,46,34,0.04)] dark:bg-[#1E3326] text-xs font-semibold text-[#5A6B60] dark:text-[#9DC9AC] uppercase tracking-wider">
                 <th className="text-left px-5 py-3">Candidato</th>
                 <th className="text-left px-5 py-3 hidden sm:table-cell">Currículo / Cargo</th>
                 <th className="text-left px-5 py-3 hidden lg:table-cell">Regime / Modalidade</th>
@@ -151,45 +150,45 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
                 <th className="text-center px-5 py-3">PDF</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-700/50">
+            <tbody className="divide-y divide-[rgba(27,46,34,0.06)] dark:divide-[rgba(157,201,172,0.08)]">
               {curriculos.map((c) => (
-                <tr key={c.curriculo_id} className="hover:bg-white/5 transition-colors">
+                <tr key={c.curriculo_id} className="hover:bg-[rgba(27,46,34,0.04)] dark:hover:bg-[rgba(157,201,172,0.05)] transition-colors">
                   <td className="px-5 py-3">
                     <a
                       href={`/admin/curriculo/${c.curriculo_id}`}
-                      className="font-medium text-white hover:text-[#60A5FA] transition-colors"
+                      className="font-medium text-[#2A2A2A] dark:text-[#F5F0E4] hover:text-[#1A6B3A] dark:hover:text-[#5AE082] transition-colors"
                     >
                       {c.nome_completo}
                     </a>
-                    <div className="text-xs text-gray-400">{c.email}</div>
-                    {c.telefone && <div className="text-xs text-gray-500">{c.telefone}</div>}
+                    <div className="text-xs text-[#5A6B60] dark:text-[#9DC9AC]">{c.email}</div>
+                    {c.telefone && <div className="text-xs text-[#8A9B90] dark:text-[#6B8F73]">{c.telefone}</div>}
                   </td>
                   <td className="px-5 py-3 hidden sm:table-cell">
-                    <div className="text-gray-200">{c.titulo_interno}</div>
+                    <div className="text-[#2A2A2A] dark:text-[#F5F0E4]">{c.titulo_interno}</div>
                     {c.cargo_objetivo && (
-                      <div className="text-xs text-[#60A5FA]">{c.cargo_objetivo}</div>
+                      <div className="text-xs text-[#1A6B3A] dark:text-[#5AE082]">{c.cargo_objetivo}</div>
                     )}
                     {c.pretensao_min && (
-                      <div className="text-xs text-gray-500">
+                      <div className="text-xs text-[#8A9B90] dark:text-[#6B8F73]">
                         {c.pretensao_min.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 })}
                       </div>
                     )}
                   </td>
                   <td className="px-5 py-3 hidden lg:table-cell">
-                    {c.regime && <span className="inline-block text-xs px-2 py-0.5 rounded bg-blue-900/30 text-blue-300 mb-1">{c.regime}</span>}
-                    {c.modalidade && <span className="block text-xs px-2 py-0.5 rounded bg-purple-900/30 text-purple-300 w-fit">{c.modalidade}</span>}
+                    {c.regime && <span className="inline-block text-xs px-2 py-0.5 rounded bg-[rgba(26,107,58,0.1)] dark:bg-[rgba(90,224,130,0.12)] text-[#1A6B3A] dark:text-[#5AE082] mb-1">{c.regime}</span>}
+                    {c.modalidade && <span className="block text-xs px-2 py-0.5 rounded bg-[rgba(157,201,172,0.2)] dark:bg-[rgba(157,201,172,0.15)] text-[#5A6B60] dark:text-[#9DC9AC] w-fit">{c.modalidade}</span>}
                   </td>
-                  <td className="px-5 py-3 hidden xl:table-cell text-gray-400 text-xs">
+                  <td className="px-5 py-3 hidden xl:table-cell text-[#8A9B90] dark:text-[#6B8F73] text-xs">
                     {c.cidade && c.estado ? `${c.cidade}/${c.estado}` : c.cidade ?? c.estado ?? "—"}
                   </td>
-                  <td className="px-5 py-3 hidden lg:table-cell text-right text-xs text-gray-500">
+                  <td className="px-5 py-3 hidden lg:table-cell text-right text-xs text-[#8A9B90] dark:text-[#6B8F73]">
                     {new Date(c.cadastrado_em).toLocaleDateString("pt-BR")}
                   </td>
                   <td className="px-5 py-3 text-center">
                     <a
                       href={`/api/admin/curriculo/${c.curriculo_id}/pdf`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 h-7 px-3 text-xs font-medium text-white bg-[#2563EB] hover:bg-[#1D4ED8] rounded-lg transition-colors"
+                      className="inline-flex items-center gap-1 h-7 px-3 text-xs font-medium text-white dark:text-[#1B2E22] bg-[#1A6B3A] dark:bg-[#5AE082] hover:bg-[#155930] dark:hover:bg-[#4ACC72] rounded-lg transition-colors"
                     >
                       <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
@@ -201,7 +200,7 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
               ))}
               {curriculos.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-5 py-12 text-center text-gray-500">
+                  <td colSpan={6} className="px-5 py-12 text-center text-[#5A6B60] dark:text-[#9DC9AC]">
                     Nenhum currículo encontrado com esses filtros.
                   </td>
                 </tr>
@@ -210,7 +209,7 @@ export default async function AdminCurriculosPage({ searchParams }: { searchPara
           </table>
         </div>
         {curriculos.length === 500 && (
-          <div className="px-5 py-3 border-t border-gray-700 text-xs text-gray-500 text-center">
+          <div className="px-5 py-3 border-t border-[rgba(27,46,34,0.08)] dark:border-[rgba(157,201,172,0.1)] text-xs text-[#8A9B90] dark:text-[#6B8F73] text-center">
             Mostrando os 500 mais recentes. Use os filtros para refinar.
           </div>
         )}
